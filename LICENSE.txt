@@ -1,0 +1,25 @@
+Product Studio licence
+
+Copyright (c) 2026 TechCan. All rights reserved.
+
+Product Studio is free, closed-source software. It is not open source.
+
+1. Free to use. You may install and use Product Studio, at no cost, for personal and for commercial work. The
+   designs and files you make with it (schematics, boards, fabrication files, reports, enclosures) are yours.
+
+2. What you may not do. You may not redistribute Product Studio or any part of it, sell or resell it, or
+   reverse engineer, decompile or disassemble it, except where applicable law expressly allows this in
+   spite of this restriction. Share the download link instead of the program.
+
+3. Third-party components. Product Studio includes third-party software. Each component remains under its own
+   licence, listed and quoted in THIRD_PARTY_NOTICES.txt next to this file; nothing in this licence limits your
+   rights under those licences. KiCad and Claude Code are not part of Product Studio: you install them
+   yourself, under their own terms.
+
+4. No warranty. Product Studio is provided "as is", without warranty of any kind, express or implied,
+   including merchantability, fitness for a particular purpose and non-infringement. In no event shall TechCan
+   be liable for any claim, damages or other liability, including the cost of boards, parts, enclosures or
+   orders, arising from the use of Product Studio or the files it produces.
+
+5. Alpha software. This is an alpha release. Check every design and every fabrication file yourself before you
+   pay for boards, parts, assembly or anything else.
