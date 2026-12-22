@@ -216,7 +216,7 @@ footer a { color: var(--ink-200); }
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="tag">Alpha · v<span data-version>0.1.2</span> · Windows and Linux</div>
+    <div class="tag">Alpha · v<span data-version>0.1.3</span> · Windows and Linux</div>
     <h1>From KiCad board<br>to <span>fab files</span>, on your desk</h1>
     <p class="lede">Product Studio runs your board's whole pipeline: schematic checks, placement and routing, DRC,
       manufacturability, cost and release files. Claude Code works on the design beside you.</p>
@@ -509,7 +509,7 @@ footer a { color: var(--ink-200); }
 <section id="download">
   <div class="wrap">
     <div class="kicker">Download</div>
-    <h2>Product Studio <span data-version>0.1.2</span></h2>
+    <h2>Product Studio <span data-version>0.1.3</span></h2>
     <div class="dl">
       <div class="card" data-os="linux">
         <div class="os">
@@ -613,8 +613,8 @@ const REPO = "techcantv/product-studio";                         // the public r
 const FEEDBACK = `https://github.com/${REPO}/issues`;              // "Report a problem"
 const FILES = {"linux": "ProductStudio-linux-x64.tar.gz", "linux-sha": "ProductStudio-linux-x64.tar.gz.sha256",
                "windows": "ProductStudio-windows-x64.zip", "windows-sha": "ProductStudio-windows-x64.zip.sha256"};
-const SHA256 = {version: "0.1.2", linux: "fc93020ef34c54299c8e1011611513cb13ddd0e482ee3b5d3b6840713d022270",
-                windows: "5336b7d7aed5fc31b8875d5b76214ff65b6927ece8a2c8490a7e3fdc063dd5aa"};          // desktop/build.py prints it; update with each release
+const SHA256 = {version: "0.1.3", linux: "be2b63bc0ae879f3865940947c4f5baf0626a9e7eb6fbec8e7ce1b1c02432160",
+                windows: "58a35a97d4cdafab0fdb9d1d478e142873bcddfa365b4e4ace01e3c2f5abfebc"};          // desktop/build.py prints it; update with each release
 const base = `https://github.com/${REPO}/releases/latest/download/`;
 document.querySelectorAll("[data-file]").forEach(a => { a.href = base + FILES[a.dataset.file]; });
 document.querySelectorAll("[data-feedback]").forEach(a => { a.href = FEEDBACK; a.rel = "noopener"; });
