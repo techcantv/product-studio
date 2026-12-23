@@ -148,6 +148,10 @@ section { padding: 96px 0 0; }
 .steps li { background: var(--surface-200); border: 1px solid #2f5a33; border-radius: 3px; padding: 5px 10px; color: var(--ok); }
 .app { margin-top: 40px; }
 
+.wide { margin-top: 64px; }
+.wide h3 { font-size: clamp(24px, 3vw, 32px); font-weight: 900; text-transform: uppercase; }
+.wide > p:not(.cta-note) { color: var(--ink-200); margin-top: 14px; max-width: 72ch; }
+.wide .media { margin-top: 28px; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 64px; }
 .split.rev .media { order: -1; }
 .split h3 { font-size: clamp(24px, 3vw, 32px); font-weight: 900; text-transform: uppercase; }
@@ -441,14 +445,14 @@ footer a { color: var(--ink-200); }
       <li style="--n:18">3D files</li><li style="--n:19">Documents</li><li style="--n:20">Traceability</li><li style="--n:21">Release</li><li style="--n:22">Enclosure order kit</li><li style="--n:23">Build report</li>
     </ol>
 
-    <div class="split">
-      <div>
-        <div class="kicker">Place &amp; route</div>
-        <h3>Small boards route in under a minute</h3>
-        <p>Placement and routing run as a step like any other, with a live view of the router. Then DRC runs on the
-          result, with schematic parity, so you know the board matches the circuit.</p>
-      </div>
-      <div class="media"><div class="frame"><img src="assets/router.webp" width="1400" height="897" loading="lazy" alt="The router view: a four-layer board fully routed, with pass statistics."></div></div>
+    <div class="wide">
+      <div class="kicker">Place &amp; route</div>
+      <h3>Small boards route in under a minute</h3>
+      <p>Placement and routing run as a step like any other. A progress strip shows the step it is on, the time left
+        and, while it routes, how many nets are still in conflict. Then DRC runs on the result, with schematic parity,
+        so you know the board matches the circuit.</p>
+      <div class="media"><div class="frame"><video id="run" width="1680" height="1176" poster="assets/run.webp" muted loop playsinline preload="none" aria-label="All 24 steps of an nRF52840 dev board rebuilt in the app: the progress strip fills step by step, the nets in conflict fall to zero, and the run ends finished after 1 minute 50."><source src="assets/run.mp4" type="video/mp4"></video><button type="button" class="vbtn" id="run-btn" hidden>Pause</button></div></div>
+      <p class="cta-note">A real run of all 24 steps, sped up. The clock in the strip shows the true time: 1 min 50 s.</p>
     </div>
 
     <div class="split rev">
@@ -665,18 +669,22 @@ function play() {
   })(t0);
 }
 dbtn.onclick = () => demo.classList.contains("play") ? finish() : play();
-const steps = document.getElementById("steps"), turn = document.getElementById("turn"), tbtn = document.getElementById("turn-btn");
+const steps = document.getElementById("steps");
 if (!calm.matches && "IntersectionObserver" in window) {
   demo.classList.add("wait"); steps.classList.add("wait");
   seen(demo, .35, (on, o) => { if (on) { o.disconnect(); play(); } });
   seen(steps, .5, (on, o) => { if (on) { o.disconnect(); steps.classList.replace("wait", "play"); } });
 }
-let stopped = calm.matches;                              // the visitor's own choice wins over scrolling
-const turnLabel = () => { tbtn.textContent = turn.paused ? "Play" : "Pause"; };
-turn.onplay = turn.onpause = turnLabel; tbtn.hidden = false; turnLabel();
-tbtn.onclick = () => { stopped = !turn.paused; stopped ? turn.pause() : turn.play().catch(() => {}); };
-if ("IntersectionObserver" in window) seen(turn, .3, on => { if (!on) turn.pause(); else if (!stopped) turn.play().catch(() => {}); });
-calm.addEventListener("change", () => { if (calm.matches) { finish(); stopped = true; turn.pause(); } });
+for (const id of ["run", "turn"]) {                     // the clips play while on screen; the visitor's own choice wins
+  const v = document.getElementById(id), btn = document.getElementById(id + "-btn");
+  let stopped = calm.matches;
+  const label = () => { btn.textContent = v.paused ? "Play" : "Pause"; };
+  v.onplay = v.onpause = label; btn.hidden = false; label();
+  btn.onclick = () => { stopped = !v.paused; stopped ? v.pause() : v.play().catch(() => {}); };
+  if ("IntersectionObserver" in window) seen(v, .3, on => { if (!on) v.pause(); else if (!stopped) v.play().catch(() => {}); });
+  calm.addEventListener("change", () => { if (calm.matches) { stopped = true; v.pause(); } });
+}
+calm.addEventListener("change", () => { if (calm.matches) finish(); });
 
 // Version and size from the latest release (GitHub's public API); the page works without it.
 fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r => r.ok ? r.json() : null).then(rel => {
