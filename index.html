@@ -213,7 +213,7 @@ footer a { color: var(--ink-200); }
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top" title="Product Studio by TechCan"><svg class="mark" viewBox="24 660 2000 706" aria-hidden="true"><path d="M190 1265 L423 1265 L536 1209 L480 1023 L665 1063 L710 981 L878 1133 L840 852 L938 891 L1024 708 L1110 891 L1208 852 L1170 1133 L1338 981 L1383 1063 L1568 1023 L1512 1209 L1625 1265 L1858 1265" fill="none" stroke="#FF3B30" stroke-width="60" stroke-linejoin="round"/><circle cx="124.5" cy="1265" r="56" fill="none" stroke="#FF3B30" stroke-width="44"/><circle cx="1923.5" cy="1265" r="56" fill="none" stroke="#FF3B30" stroke-width="44"/></svg>Product <span>Studio</span></a>
-    <div class="links"><a href="#features">Features</a><a href="#start">Get started</a><a href="#faq">FAQ</a></div>
+    <div class="links"><a href="#new">New in 0.1.5</a><a href="#features">Features</a><a href="#start">Get started</a><a href="#faq">FAQ</a></div>
     <a class="btn primary" href="#download">Download</a>
   </div>
 </nav>
@@ -410,6 +410,52 @@ footer a { color: var(--ink-200); }
 </header>
 
 <main>
+<section id="new">
+  <div class="wrap">
+    <div class="kicker">New in 0.1.5</div>
+    <h2>See inside <span>your board</span></h2>
+    <p class="intro">Thirteen animations, drawn from your own board's data. Lift the layers apart, follow one net, read
+      each finding where it sits, or turn a dial to see the price at any quantity. Each one is a button on the tab it
+      belongs to.</p>
+    <div class="media" style="margin-top:40px"><div class="frame"><video id="looks" width="1680" height="1050" poster="assets/looks.webp" muted loop playsinline preload="none" aria-label="Five of the animations on an nRF52840 dev board: the copper layers lift apart, the 3.3 V net lights up, a finding opens with how to fix it, the router untangles its nets, and the price per board falls as the quantity goes up."><source src="assets/looks.mp4" type="video/mp4"></video><button type="button" class="vbtn" id="looks-btn" hidden>Pause</button></div></div>
+    <p class="cta-note">Recorded in the app on an nRF52840 dev board. The routing replay is sped up.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 18h5l3-6 3 6h5M4 6h16"/><circle cx="4" cy="18" r="1.5"/><circle cx="20" cy="18" r="1.5"/></svg></div>
+        <h3>A second, more thorough router</h3>
+        <p>For boards the usual router leaves unfinished. Pick <b>pcbroute-hard</b> on the Place &amp; route step. It takes longer.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></div>
+        <h3>Your projects on your phone</h3>
+        <p>Turn on phone access in Settings and scan the code. It works on your own network, and only devices you paired get in.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h7"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2"/><path d="M5 17v1.5M5 20.5v.1"/></svg></div>
+        <h3>Checks say what they skipped</h3>
+        <p>A net without a voltage, a part without a power figure or a check switched off in KiCad is now named, so it no longer looks like a pass.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div>
+        <h3>Order files match your parts list</h3>
+        <p>Parts marked &ldquo;do not place&rdquo; or &ldquo;solder by hand&rdquo; stay out of the JLCPCB files, and the order sheet asks for the board you drew.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a6 6 0 010 12H9"/></svg></div>
+        <h3>Undo takes back only the last change</h3>
+        <p>It leaves your other work and the app&rsquo;s own files alone. Files it removes go to a trash folder.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 11-2.5-5.8"/><path d="M20 3v5h-5"/></svg></div>
+        <h3>Bring older projects up to date</h3>
+        <p>The <b>Update</b> button on a project adds what this version brings. You choose what to add, and your settings stay.</p>
+      </div>
+    </div>
+    <p class="cta-note" style="text-align:left;margin-top:24px">About to order a board you made with an earlier version? Update
+      and run it again first: many checks were fixed. <a href="https://github.com/techcantv/product-studio/releases/tag/v0.1.5">Full release notes</a></p>
+  </div>
+</section>
+
 <section id="features">
   <div class="wrap">
     <div class="kicker">What it does</div>
@@ -504,7 +550,7 @@ footer a { color: var(--ink-200); }
         <h3>Install Product Studio</h3>
         <p>Run it, then press <b>Connect studio tools</b> so Claude Code can drive the studio from any terminal
           too.</p>
-        <div class="media" style="margin-top:14px"><div class="frame"><img src="assets/connections.webp" width="1240" height="1040" loading="lazy" alt="The Connections panel: KiCad 10 found and pcbnew loading, Claude Code signed in and the studio tools connected."></div></div>
+        <div class="media" style="margin-top:14px"><div class="frame"><img src="assets/connections.webp" width="1204" height="1044" loading="lazy" alt="The Connections panel: KiCad 10 found and pcbnew loading, Claude Code signed in and the studio tools connected."></div></div>
       </div>
     </div>
   </div>
@@ -675,7 +721,7 @@ if (!calm.matches && "IntersectionObserver" in window) {
   seen(demo, .35, (on, o) => { if (on) { o.disconnect(); play(); } });
   seen(steps, .5, (on, o) => { if (on) { o.disconnect(); steps.classList.replace("wait", "play"); } });
 }
-for (const id of ["run", "turn"]) {                     // the clips play while on screen; the visitor's own choice wins
+for (const id of ["looks", "run", "turn"]) {                     // the clips play while on screen; the visitor's own choice wins
   const v = document.getElementById(id), btn = document.getElementById(id + "-btn");
   let stopped = calm.matches;
   const label = () => { btn.textContent = v.paused ? "Play" : "Pause"; };
